@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #141e30, #4b2c83);
+            color: white;
+            text-align: center;
+            padding: 60px 15px;
+        }
+        .box {
+            background: white;
+            color: #222;
+            max-width: 500px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: left;
+        }
+        h2 { color: #5632a8; }
+        .option {
+            display: block;
+            background: #f0edfa;
+            padding: 13px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+        button {
+            background: #5632a8;
+            color: white;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Quiz Master</h2>
+        <p th:text="'Question ' + ${number} + ' of ' + ${total}"></p>
+        <h3 th:text="${question}"></h3>
+
+        <form action="/submit" method="post">
+            <input type="hidden" name="q" th:value="${q}">
+            <input type="hidden" name="score" th:value="${score}">
+
+            <label class="option" th:each="option, stat : ${options}">
+                <input type="radio" name="answer"
+                       th:value="${stat.index}" required>
+                <span th:text="${option}"></span>
+            </label>
+
+            <button type="submit">Next Question →</button>
+        </form>
+    </div>
+</body>
+</html>

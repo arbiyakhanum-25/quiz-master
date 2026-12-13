@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #141e30, #4b2c83);
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .box {
+            background: white;
+            color: #222;
+            width: 380px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 20px;
+        }
+        h1 { color: #5632a8; }
+        .score { font-size: 35px; color: #5632a8; }
+        a {
+            display: inline-block;
+            background: #5632a8;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🎉 Quiz Completed!</h1>
+        <p>Your Score</p>
+        <div class="score">
+            <span th:text="${score}"></span> /
+            <span th:text="${total}"></span>
+        </div>
+        <p>Great job! Keep learning.</p>
+        <a href="/">Play Again</a>
+    </div>
+</body>
+</html>
